@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cricket Inside 08 | Cricket News & Analysis</title>
+<meta name="claude:search" content="Cricket Inside 08 is a dark-themed cricket website in Hindi and English. It has a news grid with search and category filters, match analysis cards, and a section on the Laws of Cricket. Similar to a small cricket blog or news portal.">
+<meta name="description" content="Cricket Inside 08 - Cricket news, match analysis, pitch reports and cricket laws in Hindi and English.">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#071426;color:#f3f7ff;line-height:1.6}
+header{background:#0c1e38;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-bottom:1px solid #233c5c}
+.logo{font-size:23px;font-weight:900;color:#48a5ff}
+.logo span{color:white}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#dceaff;text-decoration:none;font-size:14px}
+nav a:hover{color:#48a5ff}
+.hero{padding:75px 7%;text-align:center;background:linear-gradient(120deg,#102f56,#071426 75%)}
+.hero h1{font-size:clamp(32px,6vw,55px);line-height:1.2}
+.hero h1 span{color:#4daaff}
+.hero p{color:#b8c9dd;margin:16px auto;max-width:650px}
+.btn{display:inline-block;background:#1688ee;color:white;padding:12px 23px;border-radius:7px;text-decoration:none;font-weight:bold;margin-top:12px;border:0;cursor:pointer;font-size:15px}
+.section{padding:42px 6%}
+.section h2{font-size:26px;margin-bottom:20px}
+.section h2 span{color:#4daaff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:#10243e;border:1px solid #243d5c;border-radius:12px;overflow:hidden}
+.card-content{padding:17px}
+.tag{color:#53b2ff;font-size:12px;font-weight:bold}
+.card h3{margin:8px 0;font-size:19px}
+.card p{color:#b6c6d9;font-size:14px}
+.card button{background:transparent;color:#5cb6ff;border:0;margin-top:12px;cursor:pointer;font-weight:bold}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.categories button{padding:9px 15px;background:#142b49;color:white;border:1px solid #35577e;border-radius:20px;cursor:pointer}
+.categories button.active{background:#1688ee}
+input{width:100%;padding:13px;border-radius:7px;background:#10243e;border:1px solid #35577e;color:white;margin-bottom:18px}
+.laws{background:#10243e;padding:25px;border-radius:12px;border:1px solid #284665}
+.empty{color:#9eb2cb;grid-column:1/-1}
+footer{background:#09172a;padding:30px 6%;text-align:center;color:#9eb2cb}
+footer a{color:#54adff;text-decoration:none;margin:0 8px}
+#articleView{display:none;padding:35px 7%;min-height:300px;background:#0c1e38;border-top:1px solid #233c5c}
+#articleView p{color:#c4d3e4;margin-top:15px}
+@media(max-width:600px){
+ header{justify-content:center}
+ nav{justify-content:center;gap:12px}
+ .hero{padding:55px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">CRICKET <span>INSIDE 08</span></div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#news">News</a>
+  <a href="#analysis">Analysis</a>
+  <a href="#laws">Cricket Laws</a>
+  <a href="#about">About</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <h1>CRICKET <span>INSIDE 08</span></h1>
+ <p>Your Cricket. Your Analysis. Your Game.</p>
+ <p>क्रिकेट की खबरें, मैच एनालिसिस, पिच रिपोर्ट और क्रिकेट के नियम – सब कुछ एक जगह।</p>
+ <a href="#news" class="btn">Explore Cricket</a>
+</section>
+
+<section class="section" id="news">
+ <h2>Latest <span>Cricket Updates</span></h2>
+ <input id="search" type="text" placeholder="Search cricket articles...">
+ <div class="categories">
+  <button class="active" onclick="filterNews('All',this)">All</button>
+  <button onclick="filterNews('News',this)">News</button>
+  <button onclick="filterNews('Analysis',this)">Analysis</button>
+  <button onclick="filterNews('Pitch Report',this)">Pitch Report</button>
+  <button onclick="filterNews('Laws',this)">Cricket Laws</button>
+ </div>
+ <div class="grid" id="newsGrid"></div>
+</section>
+
+<section id="articleView"></section>
+
+<section class="section" id="analysis">
+ <h2>Match <span>Analysis</span></h2>
+ <div class="grid">
+  <div class="card"><div class="card-content">
+   <div class="tag">MATCH STRATEGY</div>
+   <h3>Understand The Game</h3>
+   <p>मैच की परिस्थितियों, टीम कॉम्बिनेशन और रणनीति को समझें।</p>
+  </div></div>
+  <div class="card"><div class="card-content">
+   <div class="tag">PITCH REPORT</div>
+   <h3>Know The Pitch</h3>
+   <p>पिच का मिजाज, गेंदबाजों और बल्लेबाजों के लिए परिस्थितियां।</p>
+  </div></div>
+  <div class="card"><div class="card-content">
+   <div class="tag">PLAYER ANALYSIS</div>
+   <h3>Key Players</h3>
+   <p>मैच में अहम भूमिका निभा सकने वाले खिलाड़ियों का विश्लेषण।</p>
+  </div></div>
+ </div>
+</section>
+
+<section class="section" id="laws">
+ <h2>Learn <span>Cricket Laws</span></h2>
+ <div class="laws">
+  <h3>क्रिकेट के नियम आसान भाषा में</h3>
+  <p>Explore the Laws of Cricket, understand the MCC Laws and learn how ICC playing conditions apply across formats.</p>
+  <button class="btn" onclick="showLaws()">Explore Laws</button>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <h2>About <span>Cricket Inside 08</span></h2>
+ <p style="color:#bdcde0;max-width:750px">
+ Cricket Inside 08 is a cricket information and analysis platform.
+ हमारा उद्देश्य क्रिकेट की खबरों, मैच एनालिसिस और क्रिकेट के नियमों को
+ आसान हिंदी और अंग्रेजी में दर्शकों तक पहुंचाना है।
+ </p>
+</section>
+
+<footer>
+ <h3>CRICKET INSIDE 08</h3>
+ <p>Your Cricket. Your Analysis. Your Game.</p>
+ <p style="margin-top:12px">© 2026 Cricket Inside 08. All rights reserved.</p>
+ <p style="margin-top:12px">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="mailto:your-email@example.com">Contact</a>
+ </p>
+</footer>
+
+<script>
+const articles=[
+ {category:"News",title:"Latest Cricket News",desc:"क्रिकेट की ताजा खबरों और अपडेट के लिए हमारा सेक्शन।"},
+ {category:"Analysis",title:"How To Analyse A Cricket Match",desc:"मैच की परिस्थितियों और टीम रणनीति को समझने का तरीका।"},
+ {category:"Pitch Report",title:"Understanding Cricket Pitches",desc:"पिच किस तरह बल्लेबाजों और गेंदबाजों की मदद करती है?"},
+ {category:"Laws",title:"MCC Law 1 – The Players",desc:"क्रिकेट के पहले नियम में खिलाड़ियों से जुड़े प्रावधान।"}
+];
+const grid=document.getElementById("newsGrid");
+function render(items){
+ grid.innerHTML="";
+ if(!items.length){
+  const e=document.createElement("p");e.className="empty";
+  e.textContent="कोई लेख नहीं मिला। No articles found.";
+  grid.append(e);return;
+ }
+ items.forEach(a=>{
+  const card=document.createElement("div");card.className="card";
+  const content=document.createElement("div");content.className="card-content";
+  const tag=document.createElement("div");tag.className="tag";tag.textContent=a.category.toUpperCase();
+  const h=document.createElement("h3");h.textContent=a.title;
+  const p=document.createElement("p");p.textContent=a.desc;
+  const b=document.createElement("button");b.textContent="Read More →";
+  b.onclick=()=>showArticle(a);
+  content.append(tag,h,p,b);card.append(content);grid.append(card);
+ });
+}
+function filterNews(category,button){
+ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ render(category==="All"?articles:articles.filter(a=>a.category===category));
+}
+function showLaws(){
+ const btn=[...document.querySelectorAll(".categories button")].find(b=>b.textContent==="Cricket Laws");
+ filterNews("Laws",btn);
+ document.getElementById("news").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("search").addEventListener("input",e=>{
+ const q=e.target.value.toLowerCase();
+ render(articles.filter(a=>(a.title+" "+a.desc+" "+a.category).toLowerCase().includes(q)));
+});
+function showArticle(a){
+ const view=document.getElementById("articleView");
+ view.innerHTML="";
+ const h=document.createElement("h2");h.textContent=a.title;
+ const p1=document.createElement("p");p1.textContent=a.desc;
+ const p2=document.createElement("p");p2.textContent="यह एक डेमो आर्टिकल है। यहां अपना पूरा लेख जोड़ें।";
+ const c=document.createElement("button");c.className="btn";c.textContent="Close";
+ c.onclick=()=>{view.style.display="none"};
+ view.append(h,p1,p2,c);
+ view.style.display="block";
+ view.scrollIntoView({behavior:"smooth"});
+}
+render(articles);
+</script>
+</body>
+</html>
