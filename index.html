@@ -216,37 +216,108 @@ function showArticle(a) {
  articleView.style.display = "block";
  articleView.scrollIntoView({behavior:"smooth"});
 }
-function renderArticles() {
- const q = document.getElementById("search").value.trim().toLowerCase();
- const filtered = allArticles.filter(a => {
-  const categoryOk = activeCategory === "All" || a.category === activeCategory;
-  const text = [a.title,a.content,a.category].join(" ").toLowerCase();
-  return categoryOk && text.includes(q);
- });
- grid.innerHTML = "";
- if (!filtered.length) {
-  const p = document.createElement("p"); p.className = "empty";
-  p.textContent = "अभी कोई प्रकाशित आर्टिकल नहीं है। कोई लेख नहीं मिला।";
-  grid.append(p); return;
- }
- filtered.forEach(a => {
-  const card = document.createElement("div"); card.className = "card";
-  if (a.image_url) {
-   const img = document.createElement("img"); img.className = "article-image";
-   img.style.margin = "0"; img.style.borderRadius = "0"; img.style.maxHeight = "190px";
-   img.src = a.image_url; img.alt = a.title || "Cricket article";
-   img.onerror = () => img.remove(); card.append(img);
-  }
-  const content = document.createElement("div"); content.className = "card-content";
-  const tag = document.createElement("div"); tag.className = "tag"; tag.textContent = (a.category || "CRICKET").toUpperCase();
-  const h = document.createElement("h3"); h.textContent = a.title || "";
-  const p = document.createElement("p"); p.textContent = excerpt(a.content);
-  const b = document.createElement("button"); b.textContent = "Read More →"; b.onclick = () => showArticle(a);
-  content.append(tag,h,p,b);
-  if (a.created_at) { const date=document.createElement("div");date.className="article-meta";date.textContent=safeDate(a.created_at);content.append(date); }
-  card.append(content); grid.append(card);
- });
+
+const searchAliases = {
+  "क्रिकेट": ["cricket"],
+  "मैच": ["match"],
+  "खबर": ["news"],
+  "समाचार": ["news"],
+  "पिच": ["pitch"],
+  "रिपोर्ट": ["report"],
+  "खिलाड़ी": ["player"],
+  "बल्लेबाज": ["batsman", "batter"],
+  "गेंदबाज": ["bowler"],
+  "रन": ["run"],
+  "विकेट": ["wicket"],
+  "नियम": ["law", "rule"],
+  "विश्लेषण": ["analysis"],
+  "टीम": ["team"],
+  "भारत": ["india"],
+  "जीत": ["win"],
+  "हार": ["loss"],
+  "टेस्ट": ["test"],
+  "टी20": ["t20"],
+  "वनडे": ["odi"]
+};
+
+function getSearchTokens(value) {
+  const words = (value || "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  return words.map(word => {
+    for (const [hindi, english] of Object.entries(searchAliases)) {
+      if (word === hindi || english.includes(word)) return hindi;
+    }
+    return word;
+  });
 }
+
+function renderArticles() {
+  const q = getSearchTokens(document.getElementById("search").value);
+  const filtered = allArticles.filter(a => {
+    const categoryOk = activeCategory === "All" || a.category === activeCategory;
+    const articleWords = getSearchTokens(
+      [a.title, a.content, a.category].join(" ")
+    );
+    const searchOk = q.every(word => articleWords.includes(word));
+    return categoryOk && searchOk;
+  });
+
+  grid.innerHTML = "";
+
+  if (!filtered.length) {
+    const p = document.createElement("p");
+    p.className = "empty";
+    p.textContent = "कोई मैचिंग आर्टिकल नहीं मिला।";
+    grid.append(p);
+    return;
+  }
+
+  filtered.forEach(a => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    if (a.image_url) {
+      const img = document.createElement("img");
+      img.className = "article-image";
+      img.style.margin = "0";
+      img.style.borderRadius = "0";
+      img.style.maxHeight = "190px";
+      img.src = a.image_url;
+      img.alt = a.title || "Cricket article";
+      img.onerror = () => img.remove();
+      card.append(img);
+    }
+
+    const content = document.createElement("div");
+    content.className = "card-content";
+
+    const tag = document.createElement("div");
+    tag.className = "tag";
+    tag.textContent = (a.category || "CRICKET").toUpperCase();
+
+    const h = document.createElement("h3");
+    h.textContent = a.title || "";
+
+    const p = document.createElement("p");
+    p.textContent = excerpt(a.content);
+
+    const b = document.createElement("button");
+    b.textContent = "Read More →";
+    b.onclick = () => showArticle(a);
+
+    content.append(tag, h, p, b);
+
+    if (a.created_at) {
+      const date = document.createElement("div");
+      date.className = "article-meta";
+      date.textContent = safeDate(a.created_at);
+      content.append(date);
+    }
+
+    card.append(content);
+    grid.append(card);
+  });
+}
+ 
 async function loadPublicArticles() {
  grid.innerHTML = '<p class="empty">Articles लोड हो रहे हैं...</p>';
  const {data,error} = await supabaseClient.from("articles")
