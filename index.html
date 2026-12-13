@@ -290,32 +290,51 @@ function normalizeSearchText(value) {
 
 function matchesSearch(article, query) {
  const rawQuery = normalizeSearchText(query);
-
  if (!rawQuery) return true;
 
- const articleText = [
+ const articleText = normalizeSearchText([
   article.title,
   article.content,
   article.category
- ].join(" ");
+ ].join(" "));
 
- const rawArticle = normalizeSearchText(articleText);
- const hindiArticle = normalizeSearchText(
-  transliterateToHindi(articleText)
- );
+ const api = window.IndicTransliterate;
 
- const queryWords = rawQuery.split(" ").filter(Boolean);
+ function getHindiVariants(word) {
+  let variants = [word];
 
- return queryWords.every(word => {
-  const hindiWord = normalizeSearchText(
-   transliterateToHindi(word)
-  );
+  try {
+   if (api && typeof api.transliterate === "function") {
+    variants.push(api.transliterate(word, "devanagari"));
+   }
 
-  return (
-   rawArticle.includes(word) ||
-   rawArticle.includes(hindiWord) ||
-   hindiArticle.includes(word) ||
-   (hindiWord && hindiArticle.includes(hindiWord))
+   if (api && typeof api.suggest === "function") {
+    const suggestions = api.suggest(word, "devanagari");
+    if (Array.isArray(suggestions)) {
+     variants.push(...suggestions);
+    }
+   }
+  } catch (error) {
+   console.warn("Search transliteration error:", error);
+  }
+
+  // Common Roman spelling correction
+  if (/^apka$/i.test(word)) {
+   variants.push("आपका");
+  }
+
+  return variants
+   .map(normalizeSearchText)
+   .filter(Boolean);
+ }
+
+ const words = rawQuery.split(" ").filter(Boolean);
+
+ return words.every(word => {
+  const variants = getHindiVariants(word);
+
+  return variants.some(variant =>
+   articleText.includes(variant)
   );
  });
 }
