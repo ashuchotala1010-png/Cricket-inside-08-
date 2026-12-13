@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -5,47 +6,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Cricket Inside 08 | Cricket News & Analysis</title>
 <meta name="description" content="Cricket Inside 08 - Cricket news, match analysis, pitch reports and cricket laws in Hindi and English.">
+
 <style>
-:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+:root{color-scheme:dark;box-sizing:border-box}
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{font-family:Arial,sans-serif;background:#071426;color:#f3f7ff;line-height:1.6}
+
 header{background:#0c1e38;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-bottom:1px solid #233c5c}
 .logo{font-size:23px;font-weight:900;color:#48a5ff}
 .logo span{color:white}
 nav{display:flex;gap:18px;flex-wrap:wrap}
 nav a{color:#dceaff;text-decoration:none;font-size:14px}
 nav a:hover{color:#48a5ff}
+
 .hero{padding:75px 7%;text-align:center;background:linear-gradient(120deg,#102f56,#071426 75%)}
 .hero h1{font-size:clamp(32px,6vw,55px);line-height:1.2}
-.hero h1 span{color:#4daaff}
+.hero h1 span,.section h2 span{color:#4daaff}
 .hero p{color:#b8c9dd;margin:16px auto;max-width:650px}
+
 .btn{display:inline-block;background:#1688ee;color:white;padding:12px 23px;border-radius:7px;text-decoration:none;font-weight:bold;margin-top:12px;border:0;cursor:pointer;font-size:15px}
 .btn.secondary{background:#29415f}
-.btn.danger{background:#a83242}
+
 .section{padding:42px 6%}
 .section h2{font-size:26px;margin-bottom:20px}
-.section h2 span{color:#4daaff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+
 .card{background:#10243e;border:1px solid #243d5c;border-radius:12px;overflow:hidden}
 .card-content{padding:17px}
 .tag{color:#53b2ff;font-size:12px;font-weight:bold}
 .card h3{margin:8px 0;font-size:19px}
 .card p{color:#b6c6d9;font-size:14px;white-space:pre-wrap}
 .card button{background:transparent;color:#5cb6ff;border:0;margin-top:12px;cursor:pointer;font-weight:bold}
+
 .categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
 .categories button{padding:9px 15px;background:#142b49;color:white;border:1px solid #35577e;border-radius:20px;cursor:pointer}
 .categories button.active{background:#1688ee}
+
 input,textarea,select{width:100%;padding:13px;border-radius:7px;background:#10243e;border:1px solid #35577e;color:white;margin-bottom:14px;font:inherit}
 textarea{min-height:170px;resize:vertical}
 label{display:block;color:#c8d8eb;font-size:14px;margin:8px 0 5px}
+
 .laws{background:#10243e;padding:25px;border-radius:12px;border:1px solid #284665}
 .empty{color:#9eb2cb;grid-column:1/-1}
+
 footer{background:#09172a;padding:30px 6%;text-align:center;color:#9eb2cb}
 footer a{color:#54adff;text-decoration:none;margin:0 8px}
+footer p{margin-top:8px}
+
 #articleView{display:none;padding:35px 7%;min-height:300px;background:#0c1e38;border-top:1px solid #233c5c}
 #articleView p{color:#c4d3e4;margin-top:15px;white-space:pre-wrap}
 #articleView img,.article-image{width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:15px 0}
+
 .panel{background:#0c1e38;border:1px solid #294665;border-radius:12px;padding:22px;margin-top:20px}
 .panel h3{margin-bottom:12px}
 .notice{padding:12px 14px;border-radius:8px;background:#142b49;color:#c9ddf4;margin:12px 0;font-size:14px}
@@ -55,7 +67,7 @@ footer a{color:#54adff;text-decoration:none;margin:0 8px}
 .row-actions .delete{background:#a83242}
 .article-meta{color:#9eb2cb;font-size:12px;margin-top:10px}
 .hidden{display:none!important}
-footer p{margin-top:8px}
+
 @media(max-width:600px){
  header{justify-content:center}
  nav{justify-content:center;gap:12px}
@@ -64,12 +76,18 @@ footer p{margin-top:8px}
 }
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="logo">CRICKET <span>INSIDE 08</span></div>
  <nav>
-  <a href="#home">Home</a><a href="#news">News</a><a href="#analysis">Analysis</a>
-  <a href="#laws">Cricket Laws</a><a href="#about">About</a><a href="#admin">Admin</a>
+  <a href="#home">Home</a>
+  <a href="#news">News</a>
+  <a href="#analysis">Analysis</a>
+  <a href="#laws">Cricket Laws</a>
+  <a href="#about">About</a>
+  <a href="#admin">Admin</a>
  </nav>
 </header>
 
@@ -82,7 +100,8 @@ footer p{margin-top:8px}
 
 <section class="section" id="news">
  <h2>Latest <span>Cricket Updates</span></h2>
- <input id="search" type="text" placeholder="Search cricket articles...">
+ <input id="search" type="text" placeholder="Search in English, हिंदी or Hinglish...">
+
  <div class="categories" id="categoryButtons">
   <button class="active" data-category="All">All</button>
   <button data-category="News">News</button>
@@ -90,7 +109,10 @@ footer p{margin-top:8px}
   <button data-category="Pitch Report">Pitch Report</button>
   <button data-category="Laws">Cricket Laws</button>
  </div>
- <div class="grid" id="newsGrid"><p class="empty">Articles लोड हो रहे हैं...</p></div>
+
+ <div class="grid" id="newsGrid">
+  <p class="empty">Articles लोड हो रहे हैं...</p>
+ </div>
 </section>
 
 <section id="articleView"></section>
@@ -98,33 +120,54 @@ footer p{margin-top:8px}
 <section class="section" id="analysis">
  <h2>Match <span>Analysis</span></h2>
  <div class="grid">
-  <div class="card"><div class="card-content"><div class="tag">MATCH STRATEGY</div><h3>Understand The Game</h3><p>मैच की परिस्थितियों, टीम कॉम्बिनेशन और रणनीति को समझें।</p></div></div>
-  <div class="card"><div class="card-content"><div class="tag">PITCH REPORT</div><h3>Know The Pitch</h3><p>पिच का मिजाज, गेंदबाजों और बल्लेबाजों के लिए परिस्थितियां।</p></div></div>
-  <div class="card"><div class="card-content"><div class="tag">PLAYER ANALYSIS</div><h3>Key Players</h3><p>मैच में अहम भूमिका निभा सकने वाले खिलाड़ियों का विश्लेषण।</p></div></div>
+  <div class="card"><div class="card-content">
+   <div class="tag">MATCH STRATEGY</div>
+   <h3>Understand The Game</h3>
+   <p>मैच की परिस्थितियों, टीम कॉम्बिनेशन और रणनीति को समझें।</p>
+  </div></div>
+
+  <div class="card"><div class="card-content">
+   <div class="tag">PITCH REPORT</div>
+   <h3>Know The Pitch</h3>
+   <p>पिच का मिजाज, गेंदबाजों और बल्लेबाजों के लिए परिस्थितियां।</p>
+  </div></div>
+
+  <div class="card"><div class="card-content">
+   <div class="tag">PLAYER ANALYSIS</div>
+   <h3>Key Players</h3>
+   <p>मैच में अहम भूमिका निभा सकने वाले खिलाड़ियों का विश्लेषण।</p>
+  </div></div>
  </div>
 </section>
 
 <section class="section" id="laws">
  <h2>Learn <span>Cricket Laws</span></h2>
- <div class="laws"><h3>क्रिकेट के नियम आसान भाषा में</h3>
- <p>Explore the Laws of Cricket, understand the MCC Laws and learn how ICC playing conditions apply across formats.</p>
- <button class="btn" id="exploreLaws">Explore Laws</button></div>
+ <div class="laws">
+  <h3>क्रिकेट के नियम आसान भाषा में</h3>
+  <p>Explore the Laws of Cricket, understand the MCC Laws and learn how ICC playing conditions apply across formats.</p>
+  <button class="btn" id="exploreLaws">Explore Laws</button>
+ </div>
 </section>
 
 <section class="section" id="about">
  <h2>About <span>Cricket Inside 08</span></h2>
- <p style="color:#bdcde0;max-width:750px">Cricket Inside 08 is a cricket information and analysis platform.
- हमारा उद्देश्य क्रिकेट की खबरों, मैच एनालिसिस और क्रिकेट के नियमों को आसान हिंदी और अंग्रेजी में दर्शकों तक पहुंचाना है।</p>
+ <p style="color:#bdcde0;max-width:750px">
+ Cricket Inside 08 is a cricket information and analysis platform.
+ हमारा उद्देश्य क्रिकेट की खबरों, मैच एनालिसिस और क्रिकेट के नियमों को आसान हिंदी और अंग्रेजी में दर्शकों तक पहुंचाना है।
+ </p>
 </section>
 
 <section class="section" id="admin">
  <h2>Admin <span>Panel</span></h2>
+
  <div class="panel" id="loginPanel">
   <h3>Admin Login</h3>
   <p class="status">यह लॉगिन केवल वेबसाइट एडमिन के लिए है।</p>
   <form id="loginForm">
-   <label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" required placeholder="अपना admin email लिखें">
-   <label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="अपना password लिखें">
+   <label for="adminEmail">Email</label>
+   <input id="adminEmail" type="email" autocomplete="username" required placeholder="अपना admin email लिखें">
+   <label for="adminPassword">Password</label>
+   <input id="adminPassword" type="password" autocomplete="current-password" required placeholder="अपना password लिखें">
    <button class="btn" type="submit" id="loginButton">Login</button>
   </form>
   <p id="loginMessage" class="status" aria-live="polite"></p>
@@ -132,44 +175,59 @@ footer p{margin-top:8px}
 
  <div class="panel hidden" id="dashboard">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-   <h3>Article Dashboard</h3><button class="btn secondary" id="logoutButton" style="margin:0">Logout</button>
+   <h3>Article Dashboard</h3>
+   <button class="btn secondary" id="logoutButton" style="margin:0">Logout</button>
   </div>
+
   <p class="status" id="adminStatus">आप लॉगिन हैं।</p>
   <div class="notice">नया लेख लिखें, या नीचे अपनी पोस्ट को Edit/Delete करें। Publish करने पर लेख वेबसाइट के सभी visitors को दिखाई देगा।</div>
+
   <form id="articleForm">
    <input type="hidden" id="editId">
-   <label for="articleTitle">Article Title</label><input id="articleTitle" required maxlength="180" placeholder="आर्टिकल का शीर्षक">
+   <label for="articleTitle">Article Title</label>
+   <input id="articleTitle" required maxlength="180" placeholder="आर्टिकल का शीर्षक">
+
    <label for="articleCategory">Category</label>
    <select id="articleCategory" required>
-    <option value="News">News</option><option value="Analysis">Analysis</option>
-    <option value="Pitch Report">Pitch Report</option><option value="Laws">Laws</option>
+    <option value="News">News</option>
+    <option value="Analysis">Analysis</option>
+    <option value="Pitch Report">Pitch Report</option>
+    <option value="Laws">Laws</option>
    </select>
-   <label for="articleImage">Image URL (optional)</label><input id="articleImage" type="url" placeholder="https://...">
-   <label for="articleContent">पूरा Article</label><textarea id="articleContent" required placeholder="अपना पूरा आर्टिकल यहाँ लिखें..."></textarea>
-   <label style="display:flex;align-items:center;gap:9px"><input id="articlePublished" type="checkbox" style="width:auto;margin:0"> Publish now (वेबसाइट पर दिखाएँ)</label>
+
+   <label for="articleImage">Image URL (optional)</label>
+   <input id="articleImage" type="url" placeholder="https://...">
+
+   <label for="articleContent">पूरा Article</label>
+   <textarea id="articleContent" required placeholder="अपना पूरा आर्टिकल यहाँ लिखें..."></textarea>
+
+   <label style="display:flex;align-items:center;gap:9px">
+    <input id="articlePublished" type="checkbox" style="width:auto;margin:0">
+    Publish now (वेबसाइट पर दिखाएँ)
+   </label>
+
    <div class="row-actions">
     <button class="btn" type="submit" id="saveArticleButton">Save Article</button>
     <button class="btn secondary hidden" type="button" id="cancelEditButton">Cancel Edit</button>
    </div>
   </form>
+
   <h3 style="margin-top:28px">Your Articles</h3>
   <div id="adminArticles"><p class="status">लोड हो रहे हैं...</p></div>
  </div>
 </section>
 
 <footer>
- <h3>CRICKET INSIDE 08</h3><p>Your Cricket. Your Analysis. Your Game.</p>
+ <h3>CRICKET INSIDE 08</h3>
+ <p>Your Cricket. Your Analysis. Your Game.</p>
  <p>© 2026 Cricket Inside 08. All rights reserved.</p>
  <p><a href="#home">Home</a><a href="#about">About</a><a href="mailto:your-email@example.com">Contact</a></p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/gh/Omzee15/Indic-Transliteration@main/lib/indic-transliterate.js"></script>
+
 <script>
-/*
-  IMPORTANT:
-  The Supabase URL and publishable key below are designed for browser use.
-  Never put a Supabase service_role/secret key in this file.
-*/
 const SUPABASE_URL = "https://duqucqevxcuzcwqfgexi.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_yGoUUKwpaRUZB93UYb7Y3w_Tmp2lgwY";
 
@@ -177,6 +235,7 @@ const grid = document.getElementById("newsGrid");
 const articleView = document.getElementById("articleView");
 const loginPanel = document.getElementById("loginPanel");
 const dashboard = document.getElementById("dashboard");
+
 let supabaseClient = null;
 let allArticles = [];
 let activeCategory = "All";
@@ -186,264 +245,492 @@ function setMessage(id, message, isError=false) {
  el.textContent = message;
  el.style.color = isError ? "#ff9b9b" : "#9ec5ed";
 }
+
 function excerpt(content, max=150) {
  const text = (content || "").trim();
  return text.length > max ? text.slice(0,max).trim() + "..." : text;
 }
+
 function safeDate(value) {
  if (!value) return "";
  const d = new Date(value);
  return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-IN");
 }
+
+/* Hindi Transliteration */
+
+function transliterateToHindi(value) {
+ const text = String(value || "");
+
+ try {
+  const api = window.IndicTransliterate;
+
+  if (api && typeof api.toDevanagari === "function") {
+   return api.toDevanagari(text) || "";
+  }
+
+  if (api && typeof api.transliterate === "function") {
+   return api.transliterate(text, "devanagari") || "";
+  }
+ } catch(error) {
+  console.warn("Transliteration error:",error);
+ }
+
+ return "";
+}
+
+function normalizeSearchText(value) {
+ return String(value || "")
+  .toLocaleLowerCase("hi")
+  .normalize("NFC")
+  .replace(/[^\p{L}\p{N}]+/gu," ")
+  .trim()
+  .replace(/\s+/g," ");
+}
+
+function matchesSearch(article, query) {
+ const rawQuery = normalizeSearchText(query);
+
+ if (!rawQuery) return true;
+
+ const articleText = [
+  article.title,
+  article.content,
+  article.category
+ ].join(" ");
+
+ const rawArticle = normalizeSearchText(articleText);
+ const hindiArticle = normalizeSearchText(
+  transliterateToHindi(articleText)
+ );
+
+ const queryWords = rawQuery.split(" ").filter(Boolean);
+
+ return queryWords.every(word => {
+  const hindiWord = normalizeSearchText(
+   transliterateToHindi(word)
+  );
+
+  return (
+   rawArticle.includes(word) ||
+   rawArticle.includes(hindiWord) ||
+   hindiArticle.includes(word) ||
+   (hindiWord && hindiArticle.includes(hindiWord))
+  );
+ });
+}
+
+/* Complete Article View */
+
 function showArticle(a) {
  articleView.innerHTML = "";
- const h = document.createElement("h2"); h.textContent = a.title || "";
+
+ const h = document.createElement("h2");
+ h.textContent = a.title || "";
  articleView.append(h);
+
  if (a.image_url) {
   const img = document.createElement("img");
-  img.src = a.image_url; img.alt = a.title || "Cricket article image";
+  img.src = a.image_url;
+  img.alt = a.title || "Cricket article image";
   img.onerror = () => img.remove();
   articleView.append(img);
  }
- const meta = document.createElement("div"); meta.className = "article-meta";
- meta.textContent = (a.category || "Cricket") + (a.created_at ? " • " + safeDate(a.created_at) : "");
+
+ const meta = document.createElement("div");
+ meta.className = "article-meta";
+ meta.textContent = (a.category || "Cricket") +
+  (a.created_at ? " • " + safeDate(a.created_at) : "");
  articleView.append(meta);
- const p = document.createElement("p"); p.textContent = a.content || "";
+
+ const p = document.createElement("p");
+ p.textContent = a.content || "";
  articleView.append(p);
- const close = document.createElement("button"); close.className = "btn"; close.textContent = "Close";
- close.onclick = () => { articleView.style.display = "none"; };
+
+ const close = document.createElement("button");
+ close.className = "btn";
+ close.textContent = "Close";
+ close.onclick = () => {
+  articleView.style.display = "none";
+ };
  articleView.append(close);
+
  articleView.style.display = "block";
  articleView.scrollIntoView({behavior:"smooth"});
 }
 
-const searchAliases = {
-  "क्रिकेट": ["cricket"],
-  "मैच": ["match"],
-  "खबर": ["news"],
-  "समाचार": ["news"],
-  "पिच": ["pitch"],
-  "रिपोर्ट": ["report"],
-  "खिलाड़ी": ["player"],
-  "बल्लेबाज": ["batsman", "batter"],
-  "गेंदबाज": ["bowler"],
-  "रन": ["run"],
-  "विकेट": ["wicket"],
-  "नियम": ["law", "rule"],
-  "विश्लेषण": ["analysis"],
-  "टीम": ["team"],
-  "भारत": ["india"],
-  "जीत": ["win"],
-  "हार": ["loss"],
-  "टेस्ट": ["test"],
-  "टी20": ["t20"],
-  "वनडे": ["odi"]
-};
-
-function getSearchTokens(value) {
-  const words = (value || "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  return words.map(word => {
-    for (const [hindi, english] of Object.entries(searchAliases)) {
-      if (word === hindi || english.includes(word)) return hindi;
-    }
-    return word;
-  });
-}
+/* Render Articles */
 
 function renderArticles() {
-  const q = getSearchTokens(document.getElementById("search").value);
-  const filtered = allArticles.filter(a => {
-    const categoryOk = activeCategory === "All" || a.category === activeCategory;
-    const articleWords = getSearchTokens(
-      [a.title, a.content, a.category].join(" ")
-    );
-    const searchOk = q.every(word => articleWords.includes(word));
-    return categoryOk && searchOk;
-  });
+ const query = document.getElementById("search").value;
 
-  grid.innerHTML = "";
+ const filtered = allArticles.filter(a => {
+  const categoryOk =
+   activeCategory === "All" || a.category === activeCategory;
 
-  if (!filtered.length) {
-    const p = document.createElement("p");
-    p.className = "empty";
-    p.textContent = "कोई मैचिंग आर्टिकल नहीं मिला।";
-    grid.append(p);
-    return;
+  const searchOk = matchesSearch(a,query);
+
+  return categoryOk && searchOk;
+ });
+
+ grid.innerHTML = "";
+
+ if (!filtered.length) {
+  const p = document.createElement("p");
+  p.className = "empty";
+  p.textContent = "कोई मैचिंग आर्टिकल नहीं मिला।";
+  grid.append(p);
+  return;
+ }
+
+ filtered.forEach(a => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  if (a.image_url) {
+   const img = document.createElement("img");
+   img.className = "article-image";
+   img.style.margin = "0";
+   img.style.borderRadius = "0";
+   img.style.maxHeight = "190px";
+   img.src = a.image_url;
+   img.alt = a.title || "Cricket article";
+   img.onerror = () => img.remove();
+   card.append(img);
   }
 
-  filtered.forEach(a => {
-    const card = document.createElement("div");
-    card.className = "card";
+  const content = document.createElement("div");
+  content.className = "card-content";
 
-    if (a.image_url) {
-      const img = document.createElement("img");
-      img.className = "article-image";
-      img.style.margin = "0";
-      img.style.borderRadius = "0";
-      img.style.maxHeight = "190px";
-      img.src = a.image_url;
-      img.alt = a.title || "Cricket article";
-      img.onerror = () => img.remove();
-      card.append(img);
-    }
+  const tag = document.createElement("div");
+  tag.className = "tag";
+  tag.textContent = (a.category || "CRICKET").toUpperCase();
 
-    const content = document.createElement("div");
-    content.className = "card-content";
+  const h = document.createElement("h3");
+  h.textContent = a.title || "";
 
-    const tag = document.createElement("div");
-    tag.className = "tag";
-    tag.textContent = (a.category || "CRICKET").toUpperCase();
+  const p = document.createElement("p");
+  p.textContent = excerpt(a.content);
 
-    const h = document.createElement("h3");
-    h.textContent = a.title || "";
+  const b = document.createElement("button");
+  b.textContent = "Read More →";
+  b.onclick = () => showArticle(a);
 
-    const p = document.createElement("p");
-    p.textContent = excerpt(a.content);
+  content.append(tag,h,p,b);
 
-    const b = document.createElement("button");
-    b.textContent = "Read More →";
-    b.onclick = () => showArticle(a);
+  if (a.created_at) {
+   const date = document.createElement("div");
+   date.className = "article-meta";
+   date.textContent = safeDate(a.created_at);
+   content.append(date);
+  }
 
-    content.append(tag, h, p, b);
-
-    if (a.created_at) {
-      const date = document.createElement("div");
-      date.className = "article-meta";
-      date.textContent = safeDate(a.created_at);
-      content.append(date);
-    }
-
-    card.append(content);
-    grid.append(card);
-  });
+  card.append(content);
+  grid.append(card);
+ });
 }
- 
+
+/* Load Public Articles */
+
 async function loadPublicArticles() {
  grid.innerHTML = '<p class="empty">Articles लोड हो रहे हैं...</p>';
- const {data,error} = await supabaseClient.from("articles")
+
+ const {data,error} = await supabaseClient
+  .from("articles")
   .select("id,title,content,category,image_url,published,created_at")
-  .eq("published",true).order("created_at",{ascending:false});
+  .eq("published",true)
+  .order("created_at",{ascending:false});
+
  if (error) {
   grid.innerHTML = "";
-  const p=document.createElement("p");p.className="empty";
-  p.textContent="Articles लोड नहीं हो पाए। Supabase Data API और RLS policies जाँचें।";
-  grid.append(p); console.error("Public articles error:",error); return;
+
+  const p = document.createElement("p");
+  p.className = "empty";
+  p.textContent = "Articles लोड नहीं हो पाए। Supabase Data API और RLS policies जाँचें।";
+
+  grid.append(p);
+  console.error("Public articles error:",error);
+  return;
  }
+
  allArticles = data || [];
  renderArticles();
 }
+
+/* Reset Article Form */
+
 function resetArticleForm() {
  document.getElementById("articleForm").reset();
  document.getElementById("editId").value = "";
  document.getElementById("cancelEditButton").classList.add("hidden");
  document.getElementById("saveArticleButton").textContent = "Save Article";
 }
+</script>
+
+<script>
+/* Load Admin Articles */
+
 async function loadAdminArticles() {
- const host=document.getElementById("adminArticles");
- host.textContent="लोड हो रहे हैं...";
- const {data,error}=await supabaseClient.from("articles")
+ const host = document.getElementById("adminArticles");
+ host.textContent = "लोड हो रहे हैं...";
+
+ const {data,error} = await supabaseClient
+  .from("articles")
   .select("id,title,content,category,image_url,published,created_at")
   .order("created_at",{ascending:false});
- if(error){host.textContent="Admin articles लोड नहीं हुए: "+error.message;return;}
- host.innerHTML="";
- if(!data || !data.length){host.textContent="अभी कोई आर्टिकल नहीं है।";return;}
- data.forEach(a=>{
-  const box=document.createElement("div");box.className="panel";box.style.marginTop="12px";box.style.padding="14px";
-  const title=document.createElement("strong");title.textContent=a.title;
-  const info=document.createElement("p");info.className="status";
-  info.textContent=(a.category||"") + " • " + (a.published ? "Published" : "Draft");
-  const actions=document.createElement("div");actions.className="row-actions";
-  const edit=document.createElement("button");edit.textContent="Edit";
-  edit.onclick=()=>{
-   document.getElementById("editId").value=a.id;
-   document.getElementById("articleTitle").value=a.title||"";
-   document.getElementById("articleCategory").value=a.category||"News";
-   document.getElementById("articleImage").value=a.image_url||"";
-   document.getElementById("articleContent").value=a.content||"";
-   document.getElementById("articlePublished").checked=!!a.published;
-   document.getElementById("saveArticleButton").textContent="Update Article";
+
+ if (error) {
+  host.textContent = "Admin articles लोड नहीं हुए: " + error.message;
+  return;
+ }
+
+ host.innerHTML = "";
+
+ if (!data || !data.length) {
+  host.textContent = "अभी कोई आर्टिकल नहीं है।";
+  return;
+ }
+
+ data.forEach(a => {
+  const box = document.createElement("div");
+  box.className = "panel";
+  box.style.marginTop = "12px";
+  box.style.padding = "14px";
+
+  const title = document.createElement("strong");
+  title.textContent = a.title;
+
+  const info = document.createElement("p");
+  info.className = "status";
+  info.textContent = (a.category || "") + " • " +
+   (a.published ? "Published" : "Draft");
+
+  const actions = document.createElement("div");
+  actions.className = "row-actions";
+
+  const edit = document.createElement("button");
+  edit.textContent = "Edit";
+
+  edit.onclick = () => {
+   document.getElementById("editId").value = a.id;
+   document.getElementById("articleTitle").value = a.title || "";
+   document.getElementById("articleCategory").value = a.category || "News";
+   document.getElementById("articleImage").value = a.image_url || "";
+   document.getElementById("articleContent").value = a.content || "";
+   document.getElementById("articlePublished").checked = !!a.published;
+
+   document.getElementById("saveArticleButton").textContent = "Update Article";
    document.getElementById("cancelEditButton").classList.remove("hidden");
+
    document.getElementById("articleForm").scrollIntoView({behavior:"smooth"});
   };
-  const del=document.createElement("button");del.textContent="Delete";del.className="delete";
-  del.onclick=async()=>{
-   if(!confirm("क्या आप यह आर्टिकल हमेशा के लिए Delete करना चाहते हैं?")) return;
-   const {error:deleteError}=await supabaseClient.from("articles").delete().eq("id",a.id);
-   if(deleteError){alert("Delete नहीं हुआ: "+deleteError.message);return;}
-   await loadAdminArticles();await loadPublicArticles();
+
+  const del = document.createElement("button");
+  del.textContent = "Delete";
+  del.className = "delete";
+
+  del.onclick = async () => {
+   if (!confirm("क्या आप यह आर्टिकल हमेशा के लिए Delete करना चाहते हैं?")) {
+    return;
+   }
+
+   const {error:deleteError} = await supabaseClient
+    .from("articles")
+    .delete()
+    .eq("id",a.id);
+
+   if (deleteError) {
+    alert("Delete नहीं हुआ: " + deleteError.message);
+    return;
+   }
+
+   await loadAdminArticles();
+   await loadPublicArticles();
   };
-  actions.append(edit,del);box.append(title,info,actions);host.append(box);
+
+  actions.append(edit,del);
+  box.append(title,info,actions);
+  host.append(box);
  });
 }
+
+/* Authentication State */
+
 function showAuthState(session) {
- if(session && session.user){
-  loginPanel.classList.add("hidden");dashboard.classList.remove("hidden");
-  setMessage("adminStatus","Login successful: "+session.user.email);
+ if (session && session.user) {
+  loginPanel.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+
+  setMessage("adminStatus","Login successful: " + session.user.email);
   loadAdminArticles();
  } else {
-  dashboard.classList.add("hidden");loginPanel.classList.remove("hidden");
+  dashboard.classList.add("hidden");
+  loginPanel.classList.remove("hidden");
  }
 }
+
+/* Initialize Website */
+
 async function init() {
- if(!window.supabase || !window.supabase.createClient){
-  setMessage("loginMessage","Supabase library लोड नहीं हुई। Internet connection जाँचें।",true);return;
+ if (!window.supabase || !window.supabase.createClient) {
+  setMessage("loginMessage","Supabase library लोड नहीं हुई। Internet connection जाँचें।",true);
+  return;
  }
- supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
+ supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+ );
+
  await loadPublicArticles();
- const {data:{session}}=await supabaseClient.auth.getSession();
+
+ const {data:{session},error} = await supabaseClient.auth.getSession();
+
+ if (error) {
+  console.error("Session error:",error);
+ }
+
  showAuthState(session);
- supabaseClient.auth.onAuthStateChange((_event,newSession)=>showAuthState(newSession));
+
+ supabaseClient.auth.onAuthStateChange((_event,newSession) => {
+  showAuthState(newSession);
+ });
 }
-document.getElementById("loginForm").addEventListener("submit",async e=>{
+
+/* Admin Login */
+
+document.getElementById("loginForm").addEventListener("submit",async e => {
  e.preventDefault();
- const button=document.getElementById("loginButton");button.disabled=true;button.textContent="Logging in...";
+
+ if (!supabaseClient) {
+  setMessage("loginMessage","Supabase कनेक्शन तैयार नहीं है।",true);
+  return;
+ }
+
+ const button = document.getElementById("loginButton");
+ button.disabled = true;
+ button.textContent = "Logging in...";
+
  setMessage("loginMessage","");
- const email=document.getElementById("adminEmail").value.trim();
- const password=document.getElementById("adminPassword").value;
- const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
- button.disabled=false;button.textContent="Login";
- if(error){setMessage("loginMessage","Login failed: "+error.message,true);return;}
+
+ const email = document.getElementById("adminEmail").value.trim();
+ const password = document.getElementById("adminPassword").value;
+
+ const {data,error} = await supabaseClient.auth.signInWithPassword({
+  email,
+  password
+ });
+
+ button.disabled = false;
+ button.textContent = "Login";
+
+ if (error) {
+  setMessage("loginMessage","Login failed: " + error.message,true);
+  return;
+ }
+
  document.getElementById("loginForm").reset();
  showAuthState(data.session);
 });
-document.getElementById("logoutButton").addEventListener("click",async()=>{
- const {error}=await supabaseClient.auth.signOut();
- if(error){alert("Logout error: "+error.message);return;}
+
+/* Admin Logout */
+
+document.getElementById("logoutButton").addEventListener("click",async () => {
+ const {error} = await supabaseClient.auth.signOut();
+
+ if (error) {
+  alert("Logout error: " + error.message);
+  return;
+ }
+
  showAuthState(null);
 });
-document.getElementById("articleForm").addEventListener("submit",async e=>{
+
+/* Save and Update Articles */
+
+document.getElementById("articleForm").addEventListener("submit",async e => {
  e.preventDefault();
- const button=document.getElementById("saveArticleButton");button.disabled=true;
- const editId=document.getElementById("editId").value;
- const payload={
+
+ const button = document.getElementById("saveArticleButton");
+ button.disabled = true;
+const editId = document.getElementById("editId").value;
+
+ const payload = {
   title:document.getElementById("articleTitle").value.trim(),
   category:document.getElementById("articleCategory").value,
   image_url:document.getElementById("articleImage").value.trim() || null,
   content:document.getElementById("articleContent").value.trim(),
   published:document.getElementById("articlePublished").checked
  };
+
  let result;
- if(editId) result=await supabaseClient.from("articles").update(payload).eq("id",editId);
- else result=await supabaseClient.from("articles").insert(payload);
- button.disabled=false;
- if(result.error){alert("Save नहीं हुआ: "+result.error.message);return;}
+
+ if (editId) {
+  result = await supabaseClient
+   .from("articles")
+   .update(payload)
+   .eq("id",editId);
+ } else {
+  result = await supabaseClient
+   .from("articles")
+   .insert(payload);
+ }
+
+ button.disabled = false;
+
+ if (result.error) {
+  alert("Save नहीं हुआ: " + result.error.message);
+  return;
+ }
+
  alert(editId ? "Article update हो गया।" : "Article save हो गया।");
- resetArticleForm();await loadAdminArticles();await loadPublicArticles();
+
+ resetArticleForm();
+ await loadAdminArticles();
+ await loadPublicArticles();
 });
-document.getElementById("cancelEditButton").addEventListener("click",resetArticleForm);
-document.getElementById("search").addEventListener("input",renderArticles);
-document.getElementById("categoryButtons").addEventListener("click",e=>{
- const button=e.target.closest("button[data-category]");if(!button)return;
- activeCategory=button.dataset.category;
- document.querySelectorAll("#categoryButtons button").forEach(b=>b.classList.toggle("active",b===button));
+
+/* Cancel Edit */
+
+document.getElementById("cancelEditButton")
+ .addEventListener("click",resetArticleForm);
+
+/* Search */
+
+document.getElementById("search")
+ .addEventListener("input",renderArticles);
+
+/* Category Filter */
+
+document.getElementById("categoryButtons").addEventListener("click",e => {
+ const button = e.target.closest("button[data-category]");
+
+ if (!button) return;
+
+ activeCategory = button.dataset.category;
+
+ document.querySelectorAll("#categoryButtons button").forEach(item => {
+  item.classList.toggle("active",item === button);
+ });
+
  renderArticles();
 });
-document.getElementById("exploreLaws").addEventListener("click",()=>{
- activeCategory="Laws";
- document.querySelectorAll("#categoryButtons button").forEach(b=>b.classList.toggle("active",b.dataset.category==="Laws"));
- renderArticles();document.getElementById("news").scrollIntoView({behavior:"smooth"});
+
+/* Cricket Laws Button */
+
+document.getElementById("exploreLaws").addEventListener("click",() => {
+ document.getElementById("laws").scrollIntoView({behavior:"smooth"});
 });
+
+/* Start Website */
+
 init();
+
 </script>
 </body>
 </html>
+
+ const editId = document.getElementById("editId").value;
+
+ const payload = {
+  title:document.getElementById("articleTi
