@@ -385,7 +385,11 @@ function showArticle(a) {
   const img = document.createElement("img");
   img.src = a.image_url;
   img.alt = a.title || "Cricket article image";
-  img.onerror = () => img.remove();
+  img.onerror = () => {
+ console.log("Image failed to load:", a.image_url);
+ img.alt = "Image could not be loaded";
+ img.style.display = "block";
+};
   articleView.append(img);
  }
 
