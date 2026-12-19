@@ -449,7 +449,203 @@ function showArticle(a) {
  const p = document.createElement("p");
  p.textContent = a.content || "";
  articleView.append(p);
+// Article Like, Comment and Share
 
+const engagement = document.createElement("div");
+engagement.className = "engagement";
+
+// LIKE BUTTON
+const likeButton = document.createElement("button");
+likeButton.textContent = "❤️ Like";
+
+const likeCount = document.createElement("span");
+likeCount.style.alignSelf = "center";
+likeCount.textContent = "0 Likes";
+
+engagement.append(likeButton, likeCount);
+articleView.append(engagement);
+
+const visitorId = getVisitorId();
+
+// Load Like Count
+async function updateLikes() {
+ const {count,error} = await supabaseClient
+  .from("article_likes")
+  .select("id",{count:"exact",head:true})
+  .eq("article_id",a.id);
+
+ if (!error) {
+  likeCount.textContent = (count || 0) + " Likes";
+ }
+}
+
+const {data:existingLike} = await supabaseClient
+ .from("article_likes")
+ .select("id")
+ .eq("article_id",a.id)
+ .eq("visitor_id",visitorId)
+ .maybeSingle();
+
+if (existingLike) {
+ likeButton.textContent = "❤️ Liked";
+ likeButton.disabled = true;
+}
+
+likeButton.onclick = async () => {
+ likeButton.disabled = true;
+
+ const {error} = await supabaseClient
+  .from("article_likes")
+  .insert({
+   article_id:a.id,
+   visitor_id:visitorId
+  });
+
+ if (error) {
+  alert("Like नहीं हो पाया। कृपया दोबारा कोशिश करें।");
+  likeButton.disabled = false;
+  return;
+ }
+
+ likeButton.textContent = "❤️ Liked";
+ await updateLikes();
+};
+
+await updateLikes();
+
+// SHARE BUTTON
+const shareButton = document.createElement("button");
+shareButton.textContent = "🔗 Share";
+
+shareButton.onclick = async () => {
+ const shareData = {
+  title:a.title,
+  text:a.title + " - Cricket Inside 08",
+  url:"https://ashuchotala1010-png.github.io/Cricket-inside-08-/"
+ };
+
+ try {
+  if (navigator.share) {
+   await navigator.share(shareData);
+  } else {
+   await navigator.clipboard.writeText(
+    shareData.text + " " + shareData.url
+   );
+   alert("Article link copied!");
+  }
+ } catch(error) {
+  console.log("Share cancelled or failed:",error);
+ }
+};
+
+engagement.append(shareButton);
+
+// COMMENTS SECTION
+const commentsBox = document.createElement("div");
+commentsBox.className = "comments-box";
+
+const commentsHeading = document.createElement("h3");
+commentsHeading.textContent = "💬 Comments";
+
+const nameInput = document.createElement("input");
+nameInput.placeholder = "अपना नाम लिखें";
+nameInput.maxLength = 40;
+
+const commentInput = document.createElement("textarea");
+commentInput.placeholder = "अपना Comment लिखें...";
+commentInput.maxLength = 1000;
+commentInput.rows = 4;
+commentInput.style.minHeight = "90px";
+
+const commentButton = document.createElement("button");
+commentButton.className = "btn";
+commentButton.textContent = "Post Comment";
+
+const commentsList = document.createElement("div");
+
+commentsBox.append(
+ commentsHeading,
+ nameInput,
+ commentInput,
+ commentButton,
+ commentsList
+);
+
+articleView.append(commentsBox);
+
+// Load Comments
+async function loadComments() {
+ commentsList.innerHTML = "";
+
+ const {data,error} = await supabaseClient
+  .from("article_comments")
+  .select("visitor_name,comment,created_at")
+  .eq("article_id",a.id)
+  .order("created_at",{ascending:false});
+
+ if (error) {
+  commentsList.textContent = "Comments लोड नहीं हुए।";
+  return;
+ }
+
+ if (!data || !data.length) {
+  commentsList.textContent = "अभी कोई Comment नहीं है।";
+  return;
+ }
+
+ data.forEach(item => {
+  const div = document.createElement("div");
+  div.className = "comment-item";
+
+  const name = document.createElement("strong");
+  name.textContent = item.visitor_name;
+
+  const message = document.createElement("p");
+  message.textContent = item.comment;
+
+  div.append(name,message);
+  commentsList.append(div);
+ });
+}
+
+// Post Comment
+commentButton.onclick = async () => {
+ const visitorName = nameInput.value.trim();
+ const comment = commentInput.value.trim();
+
+ if (visitorName.length < 2) {
+  alert("कृपया अपना नाम लिखें।");
+  return;
+ }
+
+ if (!comment) {
+  alert("कृपया Comment लिखें।");
+  return;
+ }
+
+ commentButton.disabled = true;
+
+ const {error} = await supabaseClient
+  .from("article_comments")
+  .insert({
+   article_id:a.id,
+   visitor_id:visitorId,
+   visitor_name:visitorName,
+   comment:comment
+  });
+
+ commentButton.disabled = false;
+
+ if (error) {
+  alert("Comment पोस्ट नहीं हुआ: " + error.message);
+  return;
+ }
+
+ commentInput.value = "";
+ await loadComments();
+};
+
+await loadComments();
  const close = document.createElement("button");
  close.className = "btn";
  close.textContent = "Close";
