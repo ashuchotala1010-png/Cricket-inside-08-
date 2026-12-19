@@ -409,7 +409,17 @@ function matchesSearch(article, query) {
  });
 }
 
-/* Complete Article View */
+function getVisitorId() {
+ let visitorId = localStorage.getItem("ci08_visitor_id");
+
+ if (!visitorId) {
+  visitorId = crypto.randomUUID();
+  localStorage.setItem("ci08_visitor_id",visitorId);
+ }
+
+ return visitorId;
+}
+ /* Complete Article View */
 
 function showArticle(a) {
  articleView.innerHTML = "";
