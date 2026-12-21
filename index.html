@@ -853,6 +853,12 @@ async function loadAdminArticles() {
    document.getElementById("articleCategory").value = a.category || "News";
    document.getElementById("articleImage").value = a.image_url || "";
    document.getElementById("articleContent").value = a.content || "";
+   
+document.getElementById("seoTitle").value = a.seo_title || "";
+document.getElementById("metaDescription").value = a.meta_description || "";
+document.getElementById("focusKeywords").value = a.focus_keywords || "";
+document.getElementById("articleSlug").value = a.slug || "";
+   
    document.getElementById("articlePublished").checked = !!a.published;
 
    document.getElementById("saveArticleButton").textContent = "Update Article";
