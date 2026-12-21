@@ -773,7 +773,8 @@ async function loadPublicArticles() {
 
  const {data,error} = await supabaseClient
   .from("articles")
-  .select("id,title,content,category,image_url,published,created_at")
+  
+.select("id,title,content,category,image_url,published,created_at,seo_title,meta_description,focus_keywords,slug")
   .eq("published",true)
   .order("created_at",{ascending:false});
 
@@ -812,7 +813,8 @@ async function loadAdminArticles() {
 
  const {data,error} = await supabaseClient
   .from("articles")
-  .select("id,title,content,category,image_url,published,created_at")
+  
+.select("id,title,content,category,image_url,published,created_at,seo_title,meta_description,focus_keywords,slug")
   .order("created_at",{ascending:false});
 
  if (error) {
