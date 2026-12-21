@@ -296,6 +296,18 @@ footer p{margin-top:8px}
    <label for="articleContent">पूरा Article</label>
    <textarea id="articleContent" required placeholder="अपना पूरा आर्टिकल यहाँ लिखें..."></textarea>
 
+<label for="seoTitle">SEO Title</label>
+<input id="seoTitle" maxlength="180" placeholder="SEO Title">
+
+<label for="metaDescription">Meta Description</label>
+<textarea id="metaDescription" maxlength="160" placeholder="SEO Description लिखें..."></textarea>
+
+<label for="focusKeywords">Focus Keywords</label>
+<input id="focusKeywords" placeholder="Keywords को comma से अलग करें">
+
+<label for="articleSlug">Article Slug</label>
+<input id="articleSlug" placeholder="article-url-slug">
+   
    <label style="display:flex;align-items:center;gap:9px">
     <input id="articlePublished" type="checkbox" style="width:auto;margin:0">
     Publish now (वेबसाइट पर दिखाएँ)
@@ -984,8 +996,13 @@ const editId = document.getElementById("editId").value;
   category:document.getElementById("articleCategory").value,
   image_url:document.getElementById("articleImage").value.trim() || null,
   content:document.getElementById("articleContent").value.trim(),
+  seo_title:document.getElementById("seoTitle").value.trim() || null,
+  meta_description:document.getElementById("metaDescription").value.trim() || null,
+  focus_keywords:document.getElementById("focusKeywords").value.trim() || null,
+  slug:document.getElementById("articleSlug").value.trim() || null,
   published:document.getElementById("articlePublished").checked
- };
+};
+ 
 
  let result;
 
